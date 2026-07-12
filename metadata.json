@@ -1,0 +1,6 @@
+{
+  "name": "Rubicón",
+  "description": "El Umbral del Rubicón: Tu aliado tecnológico en SaaS, Inteligencia Artificial y Eficiencia Corporativa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
