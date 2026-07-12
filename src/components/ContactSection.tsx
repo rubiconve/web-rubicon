@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Mail, Briefcase, User, Send, CheckCircle2, ShieldCheck, Database, FileText } from "lucide-react";
+import { Mail, Briefcase, User, Send, CheckCircle2, ShieldCheck, Linkedin } from "lucide-react";
 import { Inquiry } from "../types";
 
 interface ContactSectionProps {
@@ -271,33 +271,30 @@ export function ContactSection({ onNewInquiry, onToggleDashboard, dashboardActiv
           <div className="md:col-span-4 space-y-6">
             <div className="p-6 rounded-2xl bg-slate-950/40 border border-slate-900 flex flex-col justify-between font-mono text-xs">
               <span className="text-[#00F2FE] block mb-3 font-bold">// ENLACES_RÁPIDOS</span>
-              <div className="space-y-2 text-slate-400">
+              <div className="space-y-3.5 text-slate-400">
                 <div>Ubicación: Global // Remoto</div>
-                <div>Correo: info@rubicon.io</div>
+                <div>
+                  Correo:{" "}
+                  <a 
+                    href="mailto:info@rubicon-solution.com" 
+                    className="text-slate-300 hover:text-[#00F2FE] transition-colors underline break-all"
+                  >
+                    info@rubicon-solution.com
+                  </a>
+                </div>
                 <div>Horario: 24/7 Monitoreo</div>
+                <div className="pt-2 border-t border-slate-900/60 flex items-center gap-2">
+                  <Linkedin className="w-3.5 h-3.5 text-[#00F2FE]" />
+                  <a 
+                    href="https://www.linkedin.com/company/rubicon-c-a/" 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="text-slate-300 hover:text-[#00F2FE] transition-colors underline"
+                  >
+                    LinkedIn Corporativo
+                  </a>
+                </div>
               </div>
-            </div>
-
-            {/* Launch Console Trigger */}
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-950 to-slate-900 border border-slate-900 space-y-4">
-              <div className="flex items-center gap-2 text-slate-300 font-bold font-mono text-xs">
-                <Database className="w-4 h-4 text-[#00F2FE]" />
-                REGISTROS_LOCALES ({totalInquiries})
-              </div>
-              <p className="text-[11px] text-slate-500 font-sans leading-normal">
-                Para verificar el cumplimiento de almacenamiento y auditar tus reservas en tiempo real, puedes lanzar nuestra terminal local segura.
-              </p>
-              <button
-                onClick={onToggleDashboard}
-                className={`w-full py-2.5 rounded-lg border text-xs font-mono tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                  dashboardActive 
-                    ? "bg-[#00F2FE]/10 border-[#00F2FE] text-[#00F2FE]" 
-                    : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white hover:border-[#00F2FE]"
-                }`}
-              >
-                <FileText className="w-3.5 h-3.5" />
-                {dashboardActive ? "CERRAR TERMINAL" : "ABRIR CONSOLA"}
-              </button>
             </div>
           </div>
 
