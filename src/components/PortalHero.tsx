@@ -47,8 +47,8 @@ export function PortalHero({ onCross, isCrossing }: PortalHeroProps) {
   const tunnel2Scale = useTransform(scrollYProgress, [0.32, 0.8], [0.2, 18]);
   const tunnel2Opacity = useTransform(scrollYProgress, [0.32, 0.48, 0.72, 0.8], [0, 0.6, 0.6, 0]);
 
-  // White transit flash as we penetrate the portal
-  const flashOpacity = useTransform(scrollYProgress, [0.66, 0.75, 0.85], [0, 1.0, 0]);
+  // Soft atmospheric portal bloom as we pass through the threshold (eye-safe & mobile friendly)
+  const flashOpacity = useTransform(scrollYProgress, [0.66, 0.75, 0.85], [0, 0.35, 0]);
 
   // Update scroll value ref for canvas particle speed linkage
   useEffect(() => {
@@ -601,14 +601,14 @@ export function PortalHero({ onCross, isCrossing }: PortalHeroProps) {
           </motion.div>
         </div>
 
-        {/* Blinding transition transit overlay linked to scroll progress */}
+        {/* Soft, eye-safe portal lens bloom transition overlay (optimized for mobile) */}
         <motion.div 
           style={{ opacity: flashOpacity }}
           className="absolute inset-0 bg-gradient-to-r from-[#00F2FE] to-[#4FACFE] mix-blend-screen pointer-events-none z-30"
         />
         <motion.div 
           style={{ opacity: flashOpacity }}
-          className="absolute inset-0 bg-white pointer-events-none z-40"
+          className="absolute inset-0 bg-[#00F2FE] opacity-20 pointer-events-none z-40 mix-blend-color-dodge"
         />
 
         {/* Footer info/stats */}
